@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Source Ethereal — Retro Multiplayer Space Exploration &amp; Combat</title>
+  <meta name="description" content="Source Ethereal is a retro sci-fi multiplayer space exploration, branching quest, and Netrek-inspired Battle Bridge game built in Python with both Arcade GUI and Terminal TUI clients." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Top Bridge Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Source Ethereal Home">
+        <img src="assets/favicon.png" alt="" class="brand-icon" width="28" height="28" />
+        <span class="brand-text">SOURCE ETHEREAL</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#starmap">Star Map</a>
+        <a href="#play">Play</a>
+        <a href="#disclaimers">Disclaimers</a>
+        <a href="#attributions">Attributions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            MULTIPLAYER RETRO SCI-FI &middot; ARCADE GUI &amp; TERMINAL TUI
+          </div>
+          <h1>Chart the Solar System.<br /><span class="text-gradient">Command the Bridge.</span></h1>
+          <p class="hero-lead">
+            <strong>Source Ethereal</strong> is a retro sci-fi space exploration and combat game powered by Python and an IRCv3 server. Fly across 80+ real solar system bodies, hail over 50 live NPC bots for branching pulp sci-fi quests, and switch to the Battle Bridge when enemy ships enter sensor range.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#play" class="btn btn-primary">Get Started</a>
+            <a href="#starmap" class="btn btn-secondary">Explore Star Map</a>
+          </div>
+
+          <dl class="telemetry-strip">
+            <div>
+              <dt>Celestial Bodies</dt>
+              <dd>80+</dd>
+            </div>
+            <div>
+              <dt>Story Quests</dt>
+              <dd>19</dd>
+            </div>
+            <div>
+              <dt>Live IRC NPCs</dt>
+              <dd>50+</dd>
+            </div>
+            <div>
+              <dt>Game Clients</dt>
+              <dd>GUI &amp; TUI</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Bridge Viewscreen -->
+        <div class="viewscreen-panel">
+          <div class="console-bar">
+            <span class="console-title">MAIN VIEWSCREEN</span>
+            <span class="console-status" id="viewscreen-code">CH-01 // DEEP SPACE</span>
+          </div>
+          <div class="viewscreen-frame">
+            <img
+              id="viewscreen-img"
+              src="assets/hero-ship.webp"
+              alt="Retro pixel mosaic artwork of a deep space vessel cruising among stars and nebulae"
+              width="1200"
+              height="800"
+            />
+            <div class="viewscreen-scanlines" aria-hidden="true"></div>
+            <div class="viewscreen-caption" id="viewscreen-caption">
+              Deep-space vessel approaching orbital docking lanes
+            </div>
+          </div>
+          <div class="viewscreen-channels" role="tablist" aria-label="Viewscreen channels">
+            <button class="channel-btn active" type="button" data-scene="ship" role="tab" aria-selected="true">CH-01 Vessel</button>
+            <button class="channel-btn" type="button" data-scene="station" role="tab" aria-selected="false">CH-02 Station</button>
+            <button class="channel-btn" type="button" data-scene="belt" role="tab" aria-selected="false">CH-03 Belt</button>
+            <button class="channel-btn" type="button" data-scene="colony" role="tab" aria-selected="false">CH-04 Colony</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SHIP SYSTEMS</span>
+          <h2>Built for Classic Sci-Fi Adventure</h2>
+          <p>Inspired by EGA Trek, Netrek, and golden-age pulp space opera — with an ambitious multiplayer backbone.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#10023;</div>
+            <h3>Solar System Navigation &amp; Docking</h3>
+            <p>
+              Plot courses across planets, moons, comets, satellites, and frontier stations from Earth and Luna City to Mars, Ganymede, Titania, and Pluto. Dock at stations to explore overhead planetary hubs, cantinas, and markets.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#9876;</div>
+            <h3>Real-Time Battle Bridge</h3>
+            <p>
+              When hostile ships enter range, jump straight into Netrek-style real-time combat. Rotate, thrust, raise deflector shields, fire phasers and photon torpedoes, and monitor energy allocation on the Engineering Console.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#9678;</div>
+            <h3>Live IRC Comms &amp; Autonomous NPCs</h3>
+            <p>
+              An IRCv3 server powers the entire backend—handling live communications, multiplayer ship positions, world metadata, and quest progress—while 50+ autonomous Python NPC bots populate the Solar System.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#9000;</div>
+            <h3>Arcade Desktop &amp; Terminal MUD</h3>
+            <p>
+              Play with full retro pixel graphics in the Python Arcade desktop client (<code>main.py</code>) or open the Textual Terminal Edition (<code>tui_main.py</code>) to play like a classic MUD right from your shell.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">UNDER THE HOOD</span>
+          <h2>Architecture</h2>
+          <p>The entire multiplayer universe runs on an IRC server—with OAuth-only login, a Python Arcade desktop client, and a terminal client built for classic MUD-style play.</p>
+        </div>
+
+        <div class="arch-flow" aria-label="System architecture flow">
+          <div class="arch-node">
+            <span class="arch-node-tag">CLIENTS</span>
+            <strong>Python Arcade GUI &amp; Terminal MUD</strong>
+            <span><code>main.py</code> &middot; <code>tui_main.py</code></span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+          <div class="arch-node arch-node-auth">
+            <span class="arch-node-tag">AUTH GATE</span>
+            <strong>Required OAuth 2.0 Login</strong>
+            <span>Zero stored passwords</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+          <div class="arch-node arch-node-core">
+            <span class="arch-node-tag">SINGLE BACKEND</span>
+            <strong>IRCv3 Server (Ergo)</strong>
+            <span>Metadata, world state, combat &amp; 50+ NPC bots</span>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#9737;</div>
+            <h3>Entire Backend Powered by IRC</h3>
+            <p>
+              Instead of juggling separate game servers and databases, the entire backend of Source Ethereal is an IRC server using <strong>IRCv3 Metadata</strong> and message tags. Player coordinates, planets and stations (modeled as channels), Battle Bridge PvP state, quest progress, chat, and 50+ Python NPC bots all live natively on IRC.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#128274;</div>
+            <h3>Required OAuth Login &mdash; No Stored Passwords</h3>
+            <p>
+              Player accounts require <strong>OAuth 2.0 authentication</strong> validated directly by the IRC server&rsquo;s auth script. Because login is delegated to OAuth, Source Ethereal never asks for or stores user passwords while still keeping your pilot handle and progress tied securely to your account.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&#9733;</div>
+            <h3>Powered by Python Arcade</h3>
+            <p>
+              The graphical client is built with <strong>Python Arcade</strong>, and it has been awesome to work with. Arcade&rsquo;s clean, Pythonic API and OpenGL-backed rendering make it easy to build smooth star system navigation, section-based bridge views, docked overworld maps, and Battle Bridge combat while keeping the codebase approachable and easy to read.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">&gt;_</div>
+            <h3>Terminal Client for Classic MUD Play</h3>
+            <p>
+              We created a full <strong>Terminal client</strong> (<code>tui_main.py</code>) using Textual because we wanted to be able to drop into a terminal and play Source Ethereal like a classic MUD. Because the whole backend speaks IRC, terminal players share the exact same universe, quests, NPCs, and live combat as graphical players.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Campaigns & Live Comms Preview -->
+    <section id="campaigns" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">MISSION ARCHIVE</span>
+          <h2>Three Branching Sci-Fi Campaigns</h2>
+          <p>Choices set persistent story flags, unlock conditional dialogue, and shape NPC attitudes across multi-speaker missions.</p>
+        </div>
+
+        <div class="campaigns-grid">
+          <article class="campaign-card">
+            <div class="campaign-portraits">
+              <img src="assets/avatar-captain.webp" alt="Commander Vale portrait" loading="lazy" />
+              <img src="assets/avatar-alien.webp" alt="Zenithian Captain Kaelvor portrait" loading="lazy" />
+            </div>
+            <div class="campaign-meta">
+              <span class="badge badge-cyan">1 MISSION &middot; LVL 1</span>
+              <span class="location-label">Earth &rarr; Titania</span>
+            </div>
+            <h3>First Contact</h3>
+            <p>
+              Commander Vale dispatches your ship to intercept an unknown subspace signature near Titania. Negotiate peacefully with Zenithian Captain Kaelvor—or risk sparking an interstellar standoff.
+            </p>
+          </article>
+
+          <article class="campaign-card">
+            <div class="campaign-portraits">
+              <img src="assets/avatar-engineer.webp" alt="Paul Hendricks portrait" loading="lazy" />
+              <img src="assets/avatar-pilot.webp" alt="Space pioneer pilot portrait" loading="lazy" />
+            </div>
+            <div class="campaign-meta">
+              <span class="badge badge-amber">10 CHAPTERS &middot; LVL 1+</span>
+              <span class="location-label">Jarviston &rarr; Mars</span>
+            </div>
+            <h3>The Planet Strappers</h3>
+            <p>
+              Adapted from the classic pulp novel. Buy a surplus Archer Five spacesuit from Paul Hendricks, pass the Space Fitness Trials, launch to Serenitatis Station, prospect the Asteroid Belt, and brave Pallastown outlaws.
+            </p>
+          </article>
+
+          <article class="campaign-card">
+            <div class="campaign-portraits">
+              <img src="assets/avatar-captain.webp" alt="Commander Walters portrait" loading="lazy" />
+              <img src="assets/avatar-pilot.webp" alt="Solar Guard cadet portrait" loading="lazy" />
+            </div>
+            <div class="campaign-meta">
+              <span class="badge badge-green">8 CHAPTERS &middot; LVL 5+</span>
+              <span class="location-label">Venus &rarr; Ganymede</span>
+            </div>
+            <h3>On the Trail of the Space Pirates</h3>
+            <p>
+              Investigate the mysterious &ldquo;dirty sky&rdquo; at the Venus Solar Exposition, track down Bull Coxine, infiltrate the pirate ship <em>Avenger</em>, and hold the line during the siege of Ganymede Colony.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Comms Demo -->
+        <div class="comms-demo">
+          <div class="console-bar">
+            <span class="console-title">SUBSPACE IRC COMMS PREVIEW // #EARTH-ORBIT</span>
+            <span class="console-status">NPC BOT: commander-vale</span>
+          </div>
+          <div class="comms-body">
+            <div class="comms-log" id="comms-log" aria-live="polite">
+              <div class="log-line system">* Connected to Source Ethereal Subspace Relay (IRCv3)</div>
+              <div class="log-line npc"><span class="nick">&lt;commander-vale&gt;</span> Captain on deck. Type or click a command below to hail mission control.</div>
+            </div>
+            <div class="comms-controls" id="comms-controls">
+              <button class="cmd-btn" type="button" data-cmd="quests">quests</button>
+              <button class="cmd-btn" type="button" data-cmd="First Contact">First Contact</button>
+              <button class="cmd-btn" type="button" data-cmd="1a">1a: Investigate vessel</button>
+              <button class="cmd-btn" type="button" data-cmd="1b">1b: Ask for intel</button>
+              <button class="cmd-btn" type="button" data-cmd="status">status</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Star Map -->
+    <section id="starmap" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">NAVIGATION TELEMETRY</span>
+          <h2>Known Solar System Star Chart</h2>
+          <p>Plotted directly from <code>world/planets.yaml</code>. Hover or click any beacon to inspect coordinates and sector data.</p>
+        </div>
+
+        <div class="starmap-shell">
+          <div class="console-bar">
+            <div class="map-filters" role="group" aria-label="Filter star chart objects">
+              <button class="filter-btn active" type="button" data-filter="all">All</button>
+              <button class="filter-btn" type="button" data-filter="planet">Planets &amp; Star</button>
+              <button class="filter-btn" type="button" data-filter="hub">Colonies &amp; Stations</button>
+              <button class="filter-btn" type="button" data-filter="minor">Moons, Belt &amp; Comets</button>
+            </div>
+            <span class="console-status">SECTOR: SOL // LIVE RADAR</span>
+          </div>
+
+          <div class="starmap-layout">
+            <div class="starmap-canvas-wrap">
+              <canvas id="starmap-canvas" width="760" height="480" aria-label="Interactive Solar System Star Chart"></canvas>
+            </div>
+
+            <aside class="starmap-readout" aria-live="polite">
+              <div class="readout-label">SELECTED BEACON</div>
+              <h3 id="body-name">Earth</h3>
+              <div class="readout-type" id="body-type">PLANET</div>
+              <dl class="readout-coords">
+                <div>
+                  <dt>Sector X</dt>
+                  <dd id="body-x">1</dd>
+                </div>
+                <div>
+                  <dt>Sector Y</dt>
+                  <dd id="body-y">1</dd>
+                </div>
+              </dl>
+              <p class="readout-note" id="body-note">
+                Homeworld &amp; central hub of the Solar Alliance. Starting point for First Contact and The Planet Strappers (Jarviston &amp; Spaceport).
+              </p>
+
+              <div class="map-legend">
+                <span><i class="dot dot-star"></i> Star</span>
+                <span><i class="dot dot-planet"></i> Planet</span>
+                <span><i class="dot dot-hub"></i> Colony / Station</span>
+                <span><i class="dot dot-minor"></i> Moon / Belt / Comet</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play / Quick Start -->
+    <section id="play" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">LAUNCH CHECKLIST</span>
+          <h2>Quick Start &amp; Flight Controls</h2>
+          <p>Source Ethereal runs on Python 3 with Arcade and Textual. From your game folder, install dependencies and launch your preferred client.</p>
+        </div>
+
+        <div class="play-grid">
+          <div class="terminal-card">
+            <div class="console-bar">
+              <div class="mode-tabs" role="tablist" aria-label="Launch mode">
+                <button class="mode-tab active" type="button" data-mode="arcade" role="tab" aria-selected="true">Arcade GUI</button>
+                <button class="mode-tab" type="button" data-mode="tui" role="tab" aria-selected="false">Terminal TUI</button>
+                <button class="mode-tab" type="button" data-mode="offline" role="tab" aria-selected="false">Offline Mode</button>
+              </div>
+              <button class="copy-btn" id="copy-cmd-btn" type="button">Copy</button>
+            </div>
+            <pre class="code-block"><code id="launch-code">pip install -r requirements.txt
+python main.py</code></pre>
+            <p class="terminal-hint" id="mode-hint">
+              Launches the full Python Arcade desktop window with login screen, navigation map, comms, engineering, and Battle Bridge.
+            </p>
+          </div>
+
+          <div class="controls-card">
+            <div class="console-bar">
+              <span class="console-title">BATTLE BRIDGE CONTROLS</span>
+              <span class="console-status">NETREK / EGA TREK</span>
+            </div>
+            <ul class="controls-list">
+              <li>
+                <span class="keys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd> <kbd>D</kbd></span>
+                <span>Rotate starship heading</span>
+              </li>
+              <li>
+                <span class="keys"><kbd>&uarr;</kbd> or <kbd>W</kbd></span>
+                <span>Engage main impulse thrust</span>
+              </li>
+              <li>
+                <span class="keys"><kbd>&darr;</kbd></span>
+                <span>Retro thrusters / brake</span>
+              </li>
+              <li>
+                <span class="keys"><kbd>Space</kbd></span>
+                <span>Fire phaser banks</span>
+              </li>
+              <li>
+                <span class="keys"><kbd>T</kbd></span>
+                <span>Launch photon torpedo</span>
+              </li>
+              <li>
+                <span class="keys"><kbd>F</kbd></span>
+                <span>Toggle deflector shields</span>
+              </li>
+              <li>
+                <span class="keys"><kbd>Esc</kbd></span>
+                <span>Exit Battle Bridge</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimers -->
+    <section id="disclaimers" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">TRANSPARENCY &amp; TERMS</span>
+          <h2>Disclaimers</h2>
+          <p>Notes on how Source Ethereal is built and the terms that apply when connecting to the game server.</p>
+        </div>
+
+        <div class="disclaimers-stack">
+          <article class="disclaimer-card">
+            <div class="console-bar">
+              <span class="console-title">AI USAGE</span>
+              <span class="console-status">CREATOR NOTE</span>
+            </div>
+            <div class="disclaimer-body">
+              <p>
+                <strong>AI Usage:</strong> Yes I used AI for this game. But I did not START it with AI. I have been working on this for years and AI got me over the hump. I have also been very opinionated in what is used. I want it to be python so I can understand it for instance. I have put at the bottom of this everywhere I got assets from the open sites with art. I also used Public Domain books to do quests. I would LOVE some people to contribute quests, books art whatever. I just know I couldn&rsquo;t write any of it.
+              </p>
+            </div>
+          </article>
+
+          <article class="disclaimer-card legal-notice">
+            <div class="console-bar">
+              <span class="console-title">CONNECTION DISCLAIMER</span>
+              <span class="console-status">READ BEFORE CONNECTING</span>
+            </div>
+            <div class="disclaimer-body">
+              <h3>NOTICE OF DATA COLLECTION AND LIMITATION OF LIABILITY</h3>
+              <p>
+                By connecting to, creating a character on, or participating in Source Ethereal, you expressly acknowledge and agree to the following terms:
+              </p>
+              <ol class="legal-list">
+                <li>
+                  <strong>Data Logging and Monitoring:</strong> For the purposes of server administration, security, moderation, and debugging, the Game automatically logs certain user data. This includes, but is not limited to, your IP address, connection timestamps, command inputs, and in-game communications (including public channels, private tells, and in-game mail). While the administration does not actively monitor all private communications, no communication within the Game is guaranteed to be private or encrypted.
+                </li>
+                <li>
+                  <strong>User-Shared Information:</strong> You are solely responsible for any personal or sensitive information you choose to disclose in-game. Do not use passwords shared with other accounts, and do not share real-world personal identifiable information (PII) with other players or staff.
+                </li>
+                <li>
+                  <strong>&ldquo;As-Is&rdquo; Service and Disclaimer of Warranties:</strong> The Game is a hobbyist/non-commercial project provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without warranties of any kind, either express or implied. The administration makes no guarantees regarding server uptime, data retention, or the absolute security of stored character files and logs against unauthorized access or data breaches.
+                </li>
+                <li>
+                  <strong>Limitation of Liability &amp; Indemnification:</strong> To the fullest extent permitted by applicable law, the owners, administrators, coders, and builders (&ldquo;Staff&rdquo;) of Source Ethereal shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your use of the Game, including any loss of data or unauthorized disclosure of logged information. By playing, you agree to indemnify and hold harmless the Staff from any claims, liabilities, or expenses arising out of your participation in the Game or your violation of these terms.
+                </li>
+              </ol>
+              <p class="legal-closing">
+                If you do not agree to these terms, please disconnect immediately.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attributions -->
+    <section id="attributions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CREDITS &amp; OPEN ASSETS</span>
+          <h2>Attributions</h2>
+          <p>Source Ethereal makes use of open artwork, sound effects, and public domain sci-fi literature from the creators and archives below.</p>
+        </div>
+
+        <div class="attributions-grid">
+          <article class="attribution-card">
+            <h3>Images &amp; Tilesets</h3>
+            <ul class="attribution-list">
+              <li><a href="https://opengameart.org/content/space-ship-building-bits-volume-1" target="_blank" rel="noopener noreferrer">space-ship-building-bits-volume-1 (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/vector-satellite" target="_blank" rel="noopener noreferrer">vector-satellite (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/comet-sprite" target="_blank" rel="noopener noreferrer">comet-sprite (OpenGameArt)</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Earth_rotation.gif" target="_blank" rel="noopener noreferrer">Earth_rotation.gif (Wikimedia Commons)</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:PSYCHE_(Asteroid).jpg" target="_blank" rel="noopener noreferrer">PSYCHE (Asteroid) (Wikimedia Commons)</a></li>
+              <li><a href="https://opengameart.org/content/denzis-public-domain-art" target="_blank" rel="noopener noreferrer">denzis-public-domain-art (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/topdown-knight" target="_blank" rel="noopener noreferrer">topdown-knight (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/top-down-demon-animations" target="_blank" rel="noopener noreferrer">top-down-demon-animations (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/modified-32x32-treasure-planet" target="_blank" rel="noopener noreferrer">modified-32x32-treasure-planet (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/potion-bottles" target="_blank" rel="noopener noreferrer">potion-bottles (OpenGameArt)</a></li>
+              <li><a href="https://opengameart.org/content/1616-ship-collection" target="_blank" rel="noopener noreferrer">1616-ship-collection (OpenGameArt)</a></li>
+              <li><a href="https://craftpix.net/categorys/top-down-tilesets/" target="_blank" rel="noopener noreferrer">CraftPix Top-Down Tilesets</a></li>
+              <li><a href="https://opengameart.org/content/space-captain" target="_blank" rel="noopener noreferrer">space-captain (OpenGameArt)</a></li>
+              <li><a href="https://www.patreon.com/posts/93773779?collection=102218" target="_blank" rel="noopener noreferrer">Patreon Asset Pack (#93773779)</a></li>
+            </ul>
+          </article>
+
+          <article class="attribution-card">
+            <h3>Sounds (Freesound)</h3>
+            <ul class="attribution-list">
+              <li><a href="https://freesound.org/people/Davidsraba/sounds/347174/" target="_blank" rel="noopener noreferrer">Davidsraba &mdash; 347174</a></li>
+              <li><a href="https://freesound.org/people/Q.K./sounds/56271/" target="_blank" rel="noopener noreferrer">Q.K. &mdash; 56271</a></li>
+              <li><a href="https://freesound.org/people/LiamG_SFX/sounds/334234/" target="_blank" rel="noopener noreferrer">LiamG_SFX &mdash; 334234</a></li>
+              <li><a href="https://freesound.org/people/missozzy/sounds/169985/" target="_blank" rel="noopener noreferrer">missozzy &mdash; 169985</a></li>
+              <li><a href="https://freesound.org/people/Pyrocamancer/sounds/137036/" target="_blank" rel="noopener noreferrer">Pyrocamancer &mdash; 137036</a></li>
+              <li><a href="https://freesound.org/people/pagancow/sounds/15419/" target="_blank" rel="noopener noreferrer">pagancow &mdash; 15419</a></li>
+              <li><a href="https://freesound.org/people/rdaly95/sounds/387134/" target="_blank" rel="noopener noreferrer">rdaly95 &mdash; 387134</a></li>
+              <li><a href="https://freesound.org/people/jawbutch/sounds/344403/" target="_blank" rel="noopener noreferrer">jawbutch &mdash; 344403</a></li>
+              <li><a href="https://freesound.org/people/RandomationPictures/sounds/138480/" target="_blank" rel="noopener noreferrer">RandomationPictures &mdash; 138480</a></li>
+              <li><a href="https://freesound.org/people/Artmasterrich/sounds/345456/" target="_blank" rel="noopener noreferrer">Artmasterrich &mdash; 345456</a></li>
+              <li><a href="https://freesound.org/people/Christopherderp/sounds/342229/" target="_blank" rel="noopener noreferrer">Christopherderp &mdash; 342229</a></li>
+              <li><a href="https://freesound.org/people/Christopherderp/sounds/342230/" target="_blank" rel="noopener noreferrer">Christopherderp &mdash; 342230</a></li>
+              <li><a href="https://freesound.org/people/Christopherderp/sounds/342231/" target="_blank" rel="noopener noreferrer">Christopherderp &mdash; 342231</a></li>
+              <li><a href="https://freesound.org/people/isteak/sounds/387232/" target="_blank" rel="noopener noreferrer">isteak &mdash; 387232</a></li>
+            </ul>
+          </article>
+
+          <article class="attribution-card">
+            <h3>Public Domain Stories</h3>
+            <ul class="attribution-list">
+              <li>
+                <a href="https://www.gutenberg.org/ebooks/25067" target="_blank" rel="noopener noreferrer">
+                  <em>The Planet Strappers</em> by Raymond Z. Gallun (Project Gutenberg #25067)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.gutenberg.org/ebooks/21092" target="_blank" rel="noopener noreferrer">
+                  <em>On the Trail of the Space Pirates</em> by Carey Rockwell &amp; Willy Ley (Project Gutenberg #21092)
+                </a>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.png" alt="" width="22" height="22" />
+        <span><strong>Source Ethereal</strong> &mdash; Hobbyist retro sci-fi adventure.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#disclaimers">Disclaimers</a>
+        <a href="#attributions">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
